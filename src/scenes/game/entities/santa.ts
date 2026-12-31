@@ -1,3 +1,4 @@
+import { TimerController } from "kaplay";
 import { k } from "../../../kaplay.ts";
 
 export function addSanta() {
@@ -15,17 +16,23 @@ export function addSanta() {
 		{
 			invincible: false,
 			canMove: true,
+			dashing: false,
 			dash() {},
 			blink() {},
 		},
 	]);
 
+	let santaDashTween: TimerController;
 	santa.dash = () => {
+		santa.dashing = true;
 		santa.canMove = false;
 		santa.color = k.RED;
-		k.tween(santa.pos.x, santa.pos.x + 300, 0.075, (p) => santa.pos.x = p);
+		santaDashTween = k.tween(santa.pos.x, santa.pos.x + 300, 0.075, (p) => santa.pos.x = p);
 		k.tween(santa.color, k.WHITE, 0.15, (p) => santa.color = p);
-		k.wait(0.15, () => santa.canMove = true);
+		k.wait(0.15, () => {
+			santa.canMove = true;
+			santa.dashing = false;
+		});
 	};
 
 	santa.blink = () => {
@@ -65,7 +72,7 @@ export function addSanta() {
 	});
 
 	santa.onButtonPress("dash", () => {
-		if (!santa.canMove) return;
+		if (!santa.canMove || santa.dashing) return;
 		santa.dash();
 	});
 
@@ -86,7 +93,12 @@ export function addSanta() {
 		santa.pos.x = k.clamp(santa.pos.x, 70, k.width() - 70);
 	});
 
-	santa.onCollide("enemy", () => {
+	santa.onCollide("enemy", (enemy) => {
+		if (enemy.is("wall") && santa.dashing) {
+			// santaDashTween.cancel();
+			// k.tween(santa.pos.x, santa.pos.x + 100, 0.075, (p) => santa.pos.x = p);
+			return;
+		}
 		if (santa.invincible) return;
 		santa.hp--;
 	});

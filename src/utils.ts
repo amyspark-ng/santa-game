@@ -5,7 +5,7 @@ export function addParticles(pos: Vec2, amount: number) {
 	const particleSpeed = k.vec2(0, 500);
 	const dirtData = k.getSprite("heart")?.data?.frames[0] as Frame;
 	const splatter = k.add([
-		k.z(2),
+		k.z(999),
 		k.pos(pos),
 		k.particles({
 			max: 20,

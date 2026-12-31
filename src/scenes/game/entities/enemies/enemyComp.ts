@@ -5,6 +5,7 @@ import { GameObj } from "kaplay";
 
 export function enemy(): Comp {
 	return {
+		id: "enemy",
 		require: ["pos"],
 		update(this: GameObj) {
 			this.pos.x -= GLOBAL_STATE.speed * 400 * k.dt();

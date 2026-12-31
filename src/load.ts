@@ -17,6 +17,7 @@ k.loadSprite("floor", "sprites/floor.png");
 k.loadSprite("jumper", "sprites/jumper.png");
 k.loadSprite("dodger", "sprites/dodger.png");
 k.loadSprite("spike", "sprites/spike.png");
+k.loadSprite("wall", "sprites/wall.png");
 k.loadSprite("heart", "sprites/heart.png", {
 	sliceX: 2,
 });

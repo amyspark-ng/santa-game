@@ -4,6 +4,7 @@ import { addJumper } from "./entities/enemies/jumper.ts";
 import { addSanta } from "./entities/santa.ts";
 import { addDodger } from "./entities/enemies/dodger.ts";
 import { addParticles } from "../../utils.ts";
+import { addWall } from "./entities/enemies/wall.ts";
 
 k.scene("game", () => {
 	k.setGravity(1400);
@@ -41,9 +42,13 @@ k.scene("game", () => {
 	// jumper.pos.y = k.center().y + 300;
 	// k.wait(k.rand(0.1, 0.5), () => jumper.out());
 
-	const dodger = addDodger(santa);
-	dodger.pos.x = k.width();
-	dodger.pos.y = k.center().y - 125;
+	// const dodger = addDodger(santa);
+	// dodger.pos.x = k.width();
+	// dodger.pos.y = k.center().y - 125;
+
+	const wall = addWall(santa);
+	wall.pos.x = k.width();
+	wall.pos.y = k.center().y + 300;
 
 	santa.onHurt(() => {
 		const hurtHeart = k.get("heart").find((heart) => heart.i == santa.hp);
