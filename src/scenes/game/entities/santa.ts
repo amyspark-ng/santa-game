@@ -5,14 +5,18 @@ export function addSanta() {
 		k.sprite("santa"),
 		k.anchor("center"),
 		k.pos(k.center()),
-		k.area(),
+		k.area({ scale: k.vec2(0.75), isSensor: true }),
 		k.body({ gravityScale: 1.67 }),
 		k.rotate(),
-		k.z(1),
+		k.z(99),
+		k.health(5, 5),
+		k.opacity(),
 		k.color(),
 		{
+			invincible: false,
 			canMove: true,
 			dash() {},
+			blink() {},
 		},
 	]);
 
@@ -22,6 +26,20 @@ export function addSanta() {
 		k.tween(santa.pos.x, santa.pos.x + 300, 0.075, (p) => santa.pos.x = p);
 		k.tween(santa.color, k.WHITE, 0.15, (p) => santa.color = p);
 		k.wait(0.15, () => santa.canMove = true);
+	};
+
+	santa.blink = () => {
+		let times = 0;
+		const totalTimes = 5;
+		const l = k.loop(0.25 / totalTimes, () => {
+			if (santa.opacity == 0) santa.opacity = 1;
+			else if (santa.opacity == 1) santa.opacity = 0;
+			if (times > totalTimes) {
+				santa.opacity = 1;
+				l.cancel();
+			}
+			times++;
+		});
 	};
 
 	santa.onGround(() => {
@@ -66,6 +84,25 @@ export function addSanta() {
 	santa.onUpdate(() => {
 		if (!santa.isGrounded()) santa.frame = 0;
 		santa.pos.x = k.clamp(santa.pos.x, 70, k.width() - 70);
+	});
+
+	santa.onCollide("enemy", () => {
+		if (santa.invincible) return;
+		santa.hp--;
+	});
+
+	santa.onHurt(() => {
+		k.get("*").forEach((obj) => {
+			obj.paused = true;
+		});
+
+		k.wait(0.25, () => {
+			santa.blink();
+			k.get("*").forEach((obj) => {
+				obj.paused = false;
+				k.wait(0.25, () => santa.invincible = false);
+			});
+		});
 	});
 
 	return santa;

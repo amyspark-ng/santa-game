@@ -9,7 +9,7 @@
 		"check": "tsc"
 	},
 	"dependencies": {
-		"kaplay": "^3001.0.19"
+		"kaplay": "github:kaplayjs/kaplay#4c42af8d548a30437a8488ce8820f14b6d5e3714"
 	},
 	"devDependencies": {
 		"@types/node": "^26.6.12",
