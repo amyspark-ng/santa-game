@@ -92,13 +92,13 @@ export function addSanta() {
 	});
 
 	santa.onHurt(() => {
-		k.get("*").forEach((obj) => {
+		k.get("*", { liveUpdate: true }).forEach((obj) => {
 			obj.paused = true;
 		});
 
 		k.wait(0.25, () => {
 			santa.blink();
-			k.get("*").forEach((obj) => {
+			k.get("*", { liveUpdate: true }).forEach((obj) => {
 				obj.paused = false;
 				k.wait(0.25, () => santa.invincible = false);
 			});
@@ -107,3 +107,5 @@ export function addSanta() {
 
 	return santa;
 }
+
+export type SantaObj = ReturnType<typeof addSanta>;
