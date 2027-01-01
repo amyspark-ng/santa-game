@@ -1,5 +1,6 @@
 import { TimerController } from "kaplay";
 import { k } from "../../../kaplay.ts";
+import { addParticles } from "../../../utils.ts";
 
 export function addSanta() {
 	const santa = k.add([
@@ -28,6 +29,8 @@ export function addSanta() {
 		santa.canMove = false;
 		santa.color = k.RED;
 		santaDashTween = k.tween(santa.pos.x, santa.pos.x + 300, 0.075, (p) => santa.pos.x = p);
+		// TODO: make some way so that every tween loop and wait is pausable by doing k.get("*") or do some pauseEverything() that pauses everything including timers
+		// maybe make a global object that is a timer and do something like getTimer().tween()
 		k.tween(santa.color, k.WHITE, 0.15, (p) => santa.color = p);
 		k.wait(0.15, () => {
 			santa.canMove = true;
@@ -96,6 +99,7 @@ export function addSanta() {
 			return;
 		}
 		santa.hp--;
+		if (santa.hp == 0) santa.trigger("death");
 	});
 
 	santa.onHurt(() => {
@@ -111,11 +115,28 @@ export function addSanta() {
 				k.wait(0.5, () => santa.invincible = false);
 			});
 		});
+
+		const hurtHeart = k.get("heart").find((heart) => heart.i == santa.hp);
+		if (!hurtHeart) return;
+		hurtHeart.frame = 1;
+		k.wait(0.25, () => {
+			k.shake(k.vec2(25, 0));
+			hurtHeart?.destroy();
+			addParticles(hurtHeart.pos, k.randi(10, 15));
+		});
 	});
 
 	santa.onUpdate(() => {
 		if (!santa.isGrounded()) santa.frame = 0;
 		santa.pos.x = k.clamp(santa.pos.x, 70, k.width() - 70);
+	});
+
+	santa.onDeath(() => {
+		// TODO: pause everything, santa jumps and then the game over screen jumps from top to down like deltarune screen maybe? santa machacado
+		k.get("*", { liveUpdate: true }).forEach((obj) => {
+			obj.paused = true;
+			santa.frame = 0;
+		});
 	});
 
 	return santa;

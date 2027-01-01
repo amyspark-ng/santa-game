@@ -1,7 +1,7 @@
 import { k } from "./kaplay.ts";
 import "./scenes/game/game.ts";
 
-k.loadBean();
+k.loadSprite("logo", "sprites/logo.png");
 
 k.loadSprite("santa", "sprites/santa.png", {
 	sliceX: 3,
