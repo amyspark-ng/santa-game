@@ -7,6 +7,7 @@ import { GameObj, TimerComp } from "kaplay";
 import { addBigJumper } from "./entities/enemies/jumpers/bigjumper.ts";
 import { addJumper } from "./entities/enemies/jumpers/jumper.ts";
 import { addLongJumper } from "./entities/enemies/jumpers/longjumper.ts";
+import { addBiter } from "./entities/enemies/biter.ts";
 
 export let timerObj = undefined as unknown as GameObj<TimerComp>;
 
@@ -46,22 +47,32 @@ k.scene("game", () => {
 		});
 
 		timerObj.wait(1, () => {
-			const jumper = addJumper();
-			jumper.pos.x = k.width();
-			jumper.pos.y = k.center().y + 300;
-			jumper.out();
+			// const jumper = addJumper();
+			// jumper.pos.x = k.width();
+			// jumper.pos.y = k.center().y + 300;
+			// jumper.out();
 
-			k.wait(1, () => {
-				const bigjumper = addBigJumper();
-				bigjumper.pos.x = k.width();
-				bigjumper.pos.y = k.center().y + 300;
-				bigjumper.out();
+			// k.wait(1, () => {
+			// 	const bigjumper = addBigJumper();
+			// 	bigjumper.pos.x = k.width();
+			// 	bigjumper.pos.y = k.center().y + 300;
+			// 	bigjumper.out();
 
-				k.wait(1, () => {
-					const longJumper = addLongJumper();
-					longJumper.pos.x = k.width();
-					longJumper.pos.y = k.center().y + 300;
-					longJumper.out();
+			// 	k.wait(1, () => {
+			// 		const longJumper = addLongJumper();
+			// 		longJumper.pos.x = k.width();
+			// 		longJumper.pos.y = k.center().y + 300;
+			// 		longJumper.out();
+			// 	});
+			// });
+
+			// biter
+			timerObj.loop(1, () => {
+				const biter = addBiter();
+				biter.pos.x = k.width();
+				biter.pos.y = k.center().y + 300;
+				k.wait(0.25, () => {
+					biter.open();
 				});
 			});
 

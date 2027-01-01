@@ -2,13 +2,14 @@ import { TimerController } from "kaplay";
 import { k } from "../../../kaplay.ts";
 import { addParticles } from "../../../utils.ts";
 import { timerObj } from "../game.ts";
+import { createGameOver } from "../gameover.ts";
 
 export function addSanta() {
 	const santa = k.add([
 		k.sprite("santa"),
-		k.anchor("center"),
+		k.anchor("bot"),
 		k.pos(k.center()),
-		k.area({ scale: k.vec2(0.75), isSensor: true }),
+		k.area({ scale: k.vec2(0.65), isSensor: true }),
 		k.body({ gravityScale: 1.67, jumpForce: 1000 }),
 		k.rotate(),
 		k.z(99),
@@ -26,6 +27,7 @@ export function addSanta() {
 
 	let santaDashTween: TimerController;
 	santa.dash = () => {
+		if (santa.dashing && !santa.dead) return;
 		santa.dashing = true;
 		santa.canMove = false;
 		santa.color = k.RED;
@@ -121,14 +123,14 @@ export function addSanta() {
 			santa.blink();
 			k.get("*", { liveUpdate: true }).forEach((obj) => {
 				obj.paused = false;
-				k.wait(0.5, () => santa.invincible = false);
+				k.wait(0.75, () => santa.invincible = false);
 			});
 		});
 	});
 
 	santa.onUpdate(() => {
 		if (!santa.isGrounded()) santa.frame = 0;
-		santa.pos.x = k.clamp(santa.pos.x, 70, k.width() - 70);
+		if (!santa.dead) santa.pos.x = k.clamp(santa.pos.x, 70, k.width() - 70);
 	});
 
 	santa.onDeath(() => {
@@ -138,10 +140,13 @@ export function addSanta() {
 			k.wait(0.5, () => {
 				santa.paused = false;
 				santa.collisionIgnore = ["*"];
-				santa.jump(1250);
-				santa.angle = 0;
-				k.tween(santa.angle, -180, 0.75, (p) => santa.angle = p, k.easings.easeOutQuint);
-				santa.vel.x = -200;
+				santa.jump(1500);
+				k.tween(santa.angle, -180, 1, (p) => santa.angle = p, k.easings.easeOutQuint);
+				santa.vel.x = -500;
+
+				k.wait(1, () => {
+					createGameOver(); // this is really awkward
+				});
 			});
 		});
 	});
