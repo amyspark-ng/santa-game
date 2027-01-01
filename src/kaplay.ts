@@ -5,11 +5,10 @@ export const k = kaplay({
 	height: 800,
 	scale: import.meta.env.DEV ? 0.75 : 1,
 	buttons: {
-		"left": { "keyboard": ["left", "a"] },
-		"right": { "keyboard": ["right", "d"] },
-		"jump": { "keyboard": ["up", "w", "space"] },
-		"dash": { keyboard: ["shift"] },
+		"left": { "keyboard": ["left"] },
+		"right": { "keyboard": ["right"] },
+		"jump": { "keyboard": ["up", "space"] },
+		"dash": { keyboard: ["shift", "z"] },
 		"return": { "keyboard": ["escape", "backspace"] },
-		"accept": { keyboard: ["space", "enter"] },
 	},
 });

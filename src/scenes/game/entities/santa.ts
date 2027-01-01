@@ -88,22 +88,18 @@ export function addSanta() {
 		}
 	});
 
-	santa.onUpdate(() => {
-		if (!santa.isGrounded()) santa.frame = 0;
-		santa.pos.x = k.clamp(santa.pos.x, 70, k.width() - 70);
-	});
-
 	santa.onCollide("enemy", (enemy) => {
+		if (santa.invincible) return;
 		if (enemy.is("wall") && santa.dashing) {
-			// santaDashTween.cancel();
-			// k.tween(santa.pos.x, santa.pos.x + 100, 0.075, (p) => santa.pos.x = p);
+			santaDashTween.cancel();
+			k.tween(santa.pos.x, santa.pos.x + 100, 0.075, (p) => santa.pos.x = p);
 			return;
 		}
-		if (santa.invincible) return;
 		santa.hp--;
 	});
 
 	santa.onHurt(() => {
+		santa.invincible = true;
 		k.get("*", { liveUpdate: true }).forEach((obj) => {
 			obj.paused = true;
 		});
@@ -112,9 +108,14 @@ export function addSanta() {
 			santa.blink();
 			k.get("*", { liveUpdate: true }).forEach((obj) => {
 				obj.paused = false;
-				k.wait(0.25, () => santa.invincible = false);
+				k.wait(0.5, () => santa.invincible = false);
 			});
 		});
+	});
+
+	santa.onUpdate(() => {
+		if (!santa.isGrounded()) santa.frame = 0;
+		santa.pos.x = k.clamp(santa.pos.x, 70, k.width() - 70);
 	});
 
 	return santa;

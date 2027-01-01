@@ -2,14 +2,13 @@ import { Frame } from "kaplay";
 import { k } from "../../kaplay.ts";
 import { addJumper } from "./entities/enemies/jumper.ts";
 import { addSanta } from "./entities/santa.ts";
-import { addDodger } from "./entities/enemies/dodger.ts";
 import { addParticles } from "../../utils.ts";
-import { addWall } from "./entities/enemies/wall.ts";
+import { addKrampus } from "./entities/enemies/krampus.ts";
 
 k.scene("game", () => {
 	k.setGravity(1400);
 	const santa = addSanta();
-	santa.pos.y = k.center().y + 200;
+	santa.pos.y = k.center().y + 220;
 	santa.pos.x = k.center().x - 500;
 
 	// floor
@@ -21,6 +20,7 @@ k.scene("game", () => {
 		k.z(0),
 		k.body({ isStatic: true }),
 		k.color(k.BLACK.lerp(k.WHITE, 0.5)),
+		"floor",
 	]);
 
 	// hearts
@@ -46,9 +46,27 @@ k.scene("game", () => {
 	// dodger.pos.x = k.width();
 	// dodger.pos.y = k.center().y - 125;
 
-	const wall = addWall(santa);
-	wall.pos.x = k.width();
-	wall.pos.y = k.center().y + 300;
+	// const wall = addWall(santa);
+	// wall.pos.x = k.width();
+	// wall.pos.y = k.center().y + 300;
+
+	const krampus = addKrampus(santa);
+	krampus.enter().onEnd(() => {
+		k.wait(0.5, () => {
+			krampus.frame = 1;
+			k.tween(krampus.pos.x, k.center().x, 0.35, (p) => krampus.pos.x = p, k.easings.easeOutQuint);
+			krampus.throwCoal(10, false).onEnd(() => {
+				k.wait(1, () => {
+					const goblin = krampus.dashGoblin();
+					goblin.pos.x = k.width();
+					goblin.pos.y = k.center().y + 300;
+					goblin.onEnd(() => {
+						krampus.throwCoal(10, true);
+					});
+				});
+			});
+		});
+	});
 
 	santa.onHurt(() => {
 		const hurtHeart = k.get("heart").find((heart) => heart.i == santa.hp);
