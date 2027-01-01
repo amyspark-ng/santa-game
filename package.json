@@ -5,8 +5,9 @@
 		"build": "vite build",
 		"dev": "vite",
 		"preview": "vite preview",
-		"zip": "npm run build && mkdir -p dist && zip -r dist/game.zip dist -x \"**/.DS_Store\"",
-		"check": "tsc"
+		"zip": "start scripts\\zip.bat",
+		"check": "tsc",
+		"publish": "node --env-file=.env -e \"require('child_process').execSync('scripts\\\\publish.bat', { stdio: 'inherit' })\""
 	},
 	"dependencies": {
 		"kaplay": "github:kaplayjs/kaplay#4c42af8d548a30437a8488ce8820f14b6d5e3714"
