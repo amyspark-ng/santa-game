@@ -1,5 +1,6 @@
 import { k } from "../../../../kaplay.ts";
 import { addParticles } from "../../../../utils.ts";
+import { timerObj } from "../../game.ts";
 import { SantaObj } from "../santa.ts";
 import { enemy } from "./enemyComp.ts";
 
@@ -12,14 +13,14 @@ export function addKrampus(santa: SantaObj) {
 			enter() {
 				krampus.pos.y = k.center().y - 100;
 				krampus.pos.x = k.width() + 100;
-				return k.tween(krampus.pos.x, k.width() - 200, 1, (p) => krampus.pos.x = p, k.easings.easeOutQuint);
+				return timerObj.tween(krampus.pos.x, k.width() - 200, 1, (p) => krampus.pos.x = p, k.easings.easeOutQuint);
 			},
 			throwCoal(this: typeof krampus, times: number, moveKrampus = false) {
 				let timesDone = 0;
-				const l = k.loop(1, () => {
+				const l = timerObj.loop(1, () => {
 					timesDone++;
 					for (let i = 0; i < k.randi(3, 4); i++) {
-						if (moveKrampus) k.tween(krampus.pos.x, santa.pos.x, 0.35, (p) => krampus.pos.x = p, k.easings.easeOutQuint);
+						if (moveKrampus) timerObj.tween(krampus.pos.x, santa.pos.x, 0.35, (p) => krampus.pos.x = p, k.easings.easeOutQuint);
 						const coal = k.add([
 							k.sprite("coal"),
 							k.pos(this.pos),
@@ -78,7 +79,7 @@ export function addKrampus(santa: SantaObj) {
 					if (obj == santa) {
 						if (santa.dashing) {
 							goblin.xSpeed += 0.1;
-							k.tween(goblin.pos.x, goblin.pos.x + 400, 0.075, (p) => goblin.pos.x = p);
+							timerObj.tween(goblin.pos.x, goblin.pos.x + 400, 0.075, (p) => goblin.pos.x = p);
 							k.shake(10);
 
 							timesHit++;

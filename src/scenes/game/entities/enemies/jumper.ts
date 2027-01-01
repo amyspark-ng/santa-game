@@ -1,4 +1,5 @@
 import { k } from "../../../../kaplay.ts";
+import { timerObj } from "../../game.ts";
 import { enemy } from "./enemyComp.ts";
 
 export function addJumper() {
@@ -15,7 +16,7 @@ export function addJumper() {
 		"enemy",
 		{
 			out(this: typeof jumper) {
-				k.tween(0, 1, 0.25, (p) => this.scale.y = p, k.easings.easeOutBack);
+				timerObj.tween(0, 1, 0.25, (p) => this.scale.y = p, k.easings.easeOutBack);
 			},
 		},
 	]);

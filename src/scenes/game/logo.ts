@@ -1,4 +1,5 @@
 import { k } from "../../kaplay.ts";
+import { timerObj } from "./game.ts";
 
 export function addLogo() {
 	const parent = k.add([k.anchor("center"), k.pos(k.center())]);
@@ -16,7 +17,7 @@ export function addLogo() {
 	return {
 		...parent,
 		exit() {
-			return k.tween(parent.pos.y, -100, 0.35, (p) => parent.pos.y = p, k.easings.easeOutQuint);
+			return timerObj.tween(parent.pos.y, -100, 0.35, (p) => parent.pos.y = p, k.easings.easeOutQuint);
 		},
 	};
 }

@@ -3,9 +3,13 @@ import { addSanta } from "./entities/santa.ts";
 import { addKrampus } from "./entities/enemies/krampus.ts";
 import { addLogo } from "./logo.ts";
 import { addHearts } from "./hearts.ts";
+import { GameObj, TimerComp } from "kaplay";
+
+export let timerObj = undefined as unknown as GameObj<TimerComp>;
 
 k.scene("game", () => {
 	k.setGravity(1400);
+	timerObj = k.add([k.timer()]);
 	const santa = addSanta();
 	santa.pos.y = k.center().y + 220;
 	santa.pos.x = k.center().x - 500;
@@ -34,18 +38,18 @@ k.scene("game", () => {
 	k.add(["a"]).on("start", () => {
 		addHearts();
 
-		k.tween(santa.pos.x, k.center().x - 500, 0.35, (p) => santa.pos.x = p, k.easings.easeOutQuint).onEnd(() => {
+		timerObj.tween(santa.pos.x, k.center().x - 500, 0.35, (p) => santa.pos.x = p, k.easings.easeOutQuint).onEnd(() => {
 			santa.canMove = true;
 		});
 
-		k.wait(1, () => {
+		timerObj.wait(1, () => {
 			const krampus = addKrampus(santa);
 			krampus.enter().onEnd(() => {
-				k.wait(0.5, () => {
+				timerObj.wait(0.5, () => {
 					krampus.frame = 1;
-					k.tween(krampus.pos.x, k.center().x, 0.35, (p) => krampus.pos.x = p, k.easings.easeOutQuint);
+					timerObj.tween(krampus.pos.x, k.center().x, 0.35, (p) => krampus.pos.x = p, k.easings.easeOutQuint);
 					krampus.throwCoal(10, false).onEnd(() => {
-						k.wait(1, () => {
+						timerObj.wait(1, () => {
 							const goblin = krampus.dashGoblin();
 							goblin.pos.x = k.width();
 							goblin.pos.y = k.center().y + 300;

@@ -1,6 +1,7 @@
 import { TimerController } from "kaplay";
 import { k } from "../../../kaplay.ts";
 import { addParticles } from "../../../utils.ts";
+import { timerObj } from "../game.ts";
 
 export function addSanta() {
 	const santa = k.add([
@@ -28,11 +29,9 @@ export function addSanta() {
 		santa.dashing = true;
 		santa.canMove = false;
 		santa.color = k.RED;
-		santaDashTween = k.tween(santa.pos.x, santa.pos.x + 300, 0.075, (p) => santa.pos.x = p);
-		// TODO: make some way so that every tween loop and wait is pausable by doing k.get("*") or do some pauseEverything() that pauses everything including timers
-		// maybe make a global object that is a timer and do something like getTimer().tween()
-		k.tween(santa.color, k.WHITE, 0.15, (p) => santa.color = p);
-		k.wait(0.15, () => {
+		santaDashTween = timerObj.tween(santa.pos.x, santa.pos.x + 300 * (k.isButtonDown("left") ? -1 : 1), 0.075, (p) => santa.pos.x = p);
+		timerObj.tween(santa.color, k.WHITE, 0.15, (p) => santa.color = p);
+		timerObj.wait(0.15, () => {
 			santa.canMove = true;
 			santa.dashing = false;
 		});
@@ -41,7 +40,7 @@ export function addSanta() {
 	santa.blink = () => {
 		let times = 0;
 		const totalTimes = 5;
-		const l = k.loop(0.25 / totalTimes, () => {
+		const l = timerObj.loop(0.25 / totalTimes, () => {
 			if (santa.opacity == 0) santa.opacity = 1;
 			else if (santa.opacity == 1) santa.opacity = 0;
 			if (times > totalTimes) {
@@ -95,14 +94,24 @@ export function addSanta() {
 		if (santa.invincible) return;
 		if (enemy.is("wall") && santa.dashing) {
 			santaDashTween.cancel();
-			k.tween(santa.pos.x, santa.pos.x + 100, 0.075, (p) => santa.pos.x = p);
+			timerObj.tween(santa.pos.x, santa.pos.x + 100, 0.075, (p) => santa.pos.x = p);
 			return;
 		}
 		santa.hp--;
-		if (santa.hp == 0) santa.trigger("death");
 	});
 
 	santa.onHurt(() => {
+		const hurtHeart = k.get("heart").find((heart) => heart.i == santa.hp);
+		if (!hurtHeart) return;
+		hurtHeart.frame = 1;
+		k.wait(0.25, () => {
+			k.shake(k.vec2(25, 0));
+			hurtHeart?.destroy();
+			addParticles(hurtHeart.pos, k.randi(10, 15));
+		});
+
+		// if santa is dead now, don't do the hurt animation, just straight up kill him
+		if (santa.hp == 0) return;
 		santa.invincible = true;
 		k.get("*", { liveUpdate: true }).forEach((obj) => {
 			obj.paused = true;
@@ -115,15 +124,6 @@ export function addSanta() {
 				k.wait(0.5, () => santa.invincible = false);
 			});
 		});
-
-		const hurtHeart = k.get("heart").find((heart) => heart.i == santa.hp);
-		if (!hurtHeart) return;
-		hurtHeart.frame = 1;
-		k.wait(0.25, () => {
-			k.shake(k.vec2(25, 0));
-			hurtHeart?.destroy();
-			addParticles(hurtHeart.pos, k.randi(10, 15));
-		});
 	});
 
 	santa.onUpdate(() => {
@@ -132,10 +132,17 @@ export function addSanta() {
 	});
 
 	santa.onDeath(() => {
-		// TODO: pause everything, santa jumps and then the game over screen jumps from top to down like deltarune screen maybe? santa machacado
-		k.get("*", { liveUpdate: true }).forEach((obj) => {
+		k.get("*").forEach((obj) => {
 			obj.paused = true;
 			santa.frame = 0;
+			k.wait(0.5, () => {
+				santa.paused = false;
+				santa.collisionIgnore = ["*"];
+				santa.jump(1250);
+				santa.angle = 0;
+				k.tween(santa.angle, -180, 0.75, (p) => santa.angle = p, k.easings.easeOutQuint);
+				santa.vel.x = -200;
+			});
 		});
 	});
 

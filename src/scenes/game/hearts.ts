@@ -1,4 +1,5 @@
 import { k } from "../../kaplay.ts";
+import { timerObj } from "./game.ts";
 
 export function addHearts() {
 	// hearts
@@ -14,6 +15,6 @@ export function addHearts() {
 			},
 		]);
 
-		k.tween(-100, 80, 0.35 + 0.35 * i, (p) => heart.pos.y = p, k.easings.easeOutQuint);
+		timerObj.tween(-100, 80, 0.35 + 0.35 * i, (p) => heart.pos.y = p, k.easings.easeOutQuint);
 	}
 }
