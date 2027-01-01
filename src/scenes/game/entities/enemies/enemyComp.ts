@@ -13,7 +13,7 @@ export function enemy(): EnemyComp {
 		id: "enemy",
 		require: ["pos"],
 		update(this: GameObj) {
-			this.pos.x -= GLOBAL_STATE.speed * 400 * this.xSpeed * k.dt();
+			this.pos.x -= GLOBAL_STATE.speed * 800 * this.xSpeed * k.dt();
 		},
 	};
 }

@@ -14,15 +14,17 @@ k.loadSprite("santa", "sprites/santa.png", {
 	},
 });
 k.loadSprite("floor", "sprites/floor.png");
-k.loadSprite("jumper", "sprites/jumper.png");
-k.loadSprite("dodger", "sprites/dodger.png");
-k.loadSprite("spike", "sprites/spike.png");
-k.loadSprite("wall", "sprites/wall.png");
-k.loadSprite("coal", "sprites/coal.png");
-k.loadSprite("krampus", "sprites/krampus.png", {
+k.loadSprite("jumper", "sprites/enemies/jumper.png");
+k.loadSprite("bigjumper", "sprites/enemies/bigjumper.png");
+k.loadSprite("longjumper", "sprites/enemies/longjumper.png");
+k.loadSprite("dodger", "sprites/enemies/dodger.png");
+k.loadSprite("spike", "sprites/enemies/spike.png");
+k.loadSprite("wall", "sprites/enemies/wall.png");
+k.loadSprite("coal", "sprites/enemies/coal.png");
+k.loadSprite("krampus", "sprites/enemies/krampus.png", {
 	sliceX: 2,
 });
-k.loadSprite("goblin", "sprites/goblin.png");
+k.loadSprite("goblin", "sprites/enemies/goblin.png");
 k.loadSprite("heart", "sprites/heart.png", {
 	sliceX: 2,
 });

@@ -4,6 +4,9 @@ import { addKrampus } from "./entities/enemies/krampus.ts";
 import { addLogo } from "./logo.ts";
 import { addHearts } from "./hearts.ts";
 import { GameObj, TimerComp } from "kaplay";
+import { addBigJumper } from "./entities/enemies/jumpers/bigjumper.ts";
+import { addJumper } from "./entities/enemies/jumpers/jumper.ts";
+import { addLongJumper } from "./entities/enemies/jumpers/longjumper.ts";
 
 export let timerObj = undefined as unknown as GameObj<TimerComp>;
 
@@ -43,23 +46,42 @@ k.scene("game", () => {
 		});
 
 		timerObj.wait(1, () => {
-			const krampus = addKrampus(santa);
-			krampus.enter().onEnd(() => {
-				timerObj.wait(0.5, () => {
-					krampus.frame = 1;
-					timerObj.tween(krampus.pos.x, k.center().x, 0.35, (p) => krampus.pos.x = p, k.easings.easeOutQuint);
-					krampus.throwCoal(10, false).onEnd(() => {
-						timerObj.wait(1, () => {
-							const goblin = krampus.dashGoblin();
-							goblin.pos.x = k.width();
-							goblin.pos.y = k.center().y + 300;
-							goblin.onEnd(() => {
-								krampus.throwCoal(10, true);
-							});
-						});
-					});
+			const jumper = addJumper();
+			jumper.pos.x = k.width();
+			jumper.pos.y = k.center().y + 300;
+			jumper.out();
+
+			k.wait(1, () => {
+				const bigjumper = addBigJumper();
+				bigjumper.pos.x = k.width();
+				bigjumper.pos.y = k.center().y + 300;
+				bigjumper.out();
+
+				k.wait(1, () => {
+					const longJumper = addLongJumper();
+					longJumper.pos.x = k.width();
+					longJumper.pos.y = k.center().y + 300;
+					longJumper.out();
 				});
 			});
+
+			// const krampus = addKrampus(santa);
+			// krampus.enter().onEnd(() => {
+			// 	timerObj.wait(0.5, () => {
+			// 		krampus.frame = 1;
+			// 		timerObj.tween(krampus.pos.x, k.center().x, 0.35, (p) => krampus.pos.x = p, k.easings.easeOutQuint);
+			// 		krampus.throwCoal(10, false).onEnd(() => {
+			// 			timerObj.wait(1, () => {
+			// 				const goblin = krampus.dashGoblin();
+			// 				goblin.pos.x = k.width();
+			// 				goblin.pos.y = k.center().y + 300;
+			// 				goblin.onEnd(() => {
+			// 					krampus.throwCoal(10, true);
+			// 				});
+			// 			});
+			// 		});
+			// 	});
+			// });
 		});
 	});
 });

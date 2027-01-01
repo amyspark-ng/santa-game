@@ -9,7 +9,7 @@ export function addSanta() {
 		k.anchor("center"),
 		k.pos(k.center()),
 		k.area({ scale: k.vec2(0.75), isSensor: true }),
-		k.body({ gravityScale: 1.67 }),
+		k.body({ gravityScale: 1.67, jumpForce: 1000 }),
 		k.rotate(),
 		k.z(99),
 		k.health(5, 5),
@@ -81,12 +81,12 @@ export function addSanta() {
 	santa.onButtonPress("jump", () => {
 		if (!santa.canMove) return;
 		if (!santa.isGrounded()) return;
-		santa.jump(900);
+		santa.jump();
 	});
 
 	santa.onButtonRelease("jump", () => {
 		if (santa.vel.y < 0) {
-			santa.vel.y *= 0.5;
+			santa.vel.y *= 0.6;
 		}
 	});
 

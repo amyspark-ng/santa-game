@@ -1,6 +1,6 @@
-import { k } from "../../../../kaplay.ts";
-import { timerObj } from "../../game.ts";
-import { enemy } from "./enemyComp.ts";
+import { k } from "../../../../../kaplay.ts";
+import { timerObj } from "../../../game.ts";
+import { enemy } from "../enemyComp.ts";
 
 export function addJumper() {
 	const jumper = k.add([
