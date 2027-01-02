@@ -86,10 +86,21 @@ export function startTutorial(santa: SantaObj) {
 
 					const buttonEv = k.onButtonPress((button) => {
 						if (!(button == "left" || button == "right")) return;
-						santa.canMove = true;
 						k.get("*").forEach((obj) => obj.paused = false);
 						buttonEv.cancel();
 						rect.destroy();
+
+						const dir = button == "left" ? -1 : 1;
+
+						// moving
+						const ev = k.onUpdate(() => {
+							santa.pos.x += santa.xSpeed * dir * k.dt();
+						});
+
+						k.wait(0.25, () => {
+							ev.cancel();
+							santa.canMove = true;
+						});
 					});
 				});
 			}
@@ -102,7 +113,7 @@ export function startTutorial(santa: SantaObj) {
 	});
 
 	tutorial.on("wall", () => {
-		// add the dodger
+		// add the wall
 		const wall = addWall(santa);
 		wall.pos.x = k.width();
 		wall.pos.y = k.center().y + 300;
