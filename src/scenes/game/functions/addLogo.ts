@@ -1,5 +1,5 @@
-import { k } from "../../kaplay.ts";
-import { timerObj } from "./game.ts";
+import { k } from "../../../kaplay.ts";
+import { timerObj } from "../game.ts";
 
 export function addLogo() {
 	const parent = k.add([k.anchor("center"), k.pos(k.center())]);

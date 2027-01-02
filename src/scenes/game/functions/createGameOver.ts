@@ -1,4 +1,4 @@
-import { k } from "../../kaplay.ts";
+import { k } from "../../../kaplay.ts";
 
 export function createGameOver() {
 	const screen = k.add([

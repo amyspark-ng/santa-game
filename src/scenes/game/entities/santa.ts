@@ -2,7 +2,7 @@ import { TimerController } from "kaplay";
 import { k } from "../../../kaplay.ts";
 import { addParticles } from "../../../utils.ts";
 import { timerObj } from "../game.ts";
-import { createGameOver } from "../gameover.ts";
+import { createGameOver } from "../functions/createGameOver.ts";
 
 export function addSanta() {
 	const santa = k.add([
@@ -17,8 +17,11 @@ export function addSanta() {
 		k.opacity(),
 		k.color(),
 		{
+			xSpeed: 600,
 			invincible: false,
 			canMove: true,
+			canJump: true,
+			canDash: true,
 			dashing: false,
 			dash() {},
 			blink() {},
@@ -67,21 +70,21 @@ export function addSanta() {
 
 	santa.onButtonDown("right", () => {
 		if (!santa.canMove) return;
-		santa.pos.x += 10;
+		santa.pos.x += santa.xSpeed * k.dt();
 	});
 
 	santa.onButtonDown("left", () => {
 		if (!santa.canMove) return;
-		santa.pos.x -= 10;
+		santa.pos.x -= santa.xSpeed * k.dt();
 	});
 
 	santa.onButtonPress("dash", () => {
-		if (!santa.canMove || santa.dashing) return;
+		if (!santa.canMove || santa.dashing || !santa.canDash) return;
 		santa.dash();
 	});
 
 	santa.onButtonPress("jump", () => {
-		if (!santa.canMove) return;
+		if (!santa.canMove || !santa.canJump) return;
 		if (!santa.isGrounded()) return;
 		santa.jump();
 	});

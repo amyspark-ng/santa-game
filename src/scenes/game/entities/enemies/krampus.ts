@@ -111,3 +111,21 @@ export function addKrampus(santa: SantaObj) {
 
 	return krampus;
 }
+
+// const krampus = addKrampus(santa);
+// krampus.enter().onEnd(() => {
+// 	timerObj.wait(0.5, () => {
+// 		krampus.frame = 1;
+// 		timerObj.tween(krampus.pos.x, k.center().x, 0.35, (p) => krampus.pos.x = p, k.easings.easeOutQuint);
+// 		krampus.throwCoal(10, false).onEnd(() => {
+// 			timerObj.wait(1, () => {
+// 				const goblin = krampus.dashGoblin();
+// 				goblin.pos.x = k.width();
+// 				goblin.pos.y = k.center().y + 300;
+// 				goblin.onEnd(() => {
+// 					krampus.throwCoal(10, true);
+// 				});
+// 			});
+// 		});
+// 	});
+// });
