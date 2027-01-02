@@ -9,7 +9,7 @@ export function addSanta() {
 		k.sprite("santa"),
 		k.anchor("bot"),
 		k.pos(k.center()),
-		k.area({ scale: k.vec2(0.65), isSensor: true }),
+		k.area({ scale: k.vec2(0.65), offset: k.vec2(0, -40), isSensor: true }),
 		k.body({ gravityScale: 1.67, jumpForce: 1000 }),
 		k.rotate(),
 		k.z(99),

@@ -9,11 +9,11 @@ k.loadSprite("heart", "sprites/heart.png", {
 });
 
 k.loadSprite("santa", "sprites/santa.png", {
-	sliceX: 3,
+	sliceX: 4,
 	anims: {
 		"run": {
-			from: 1,
-			to: 2,
+			from: 0,
+			to: 3,
 			loop: true,
 			speed: 10,
 		},

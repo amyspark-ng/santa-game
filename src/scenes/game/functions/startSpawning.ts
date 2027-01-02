@@ -34,7 +34,7 @@ export function startSpawning(santa: SantaObj) {
 			lastEnemyName = lastEnemyName;
 			const enemy = enemies[name](santa);
 			enemy.pos.x = k.width();
-			enemy.pos.y = k.center().y + 300;
+			enemy.pos.y = k.center().y + 340;
 			if (enemy.out) enemy.out();
 		}
 	});
