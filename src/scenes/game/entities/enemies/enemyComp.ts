@@ -5,11 +5,14 @@ import { GameObj } from "kaplay";
 
 export interface EnemyComp extends Comp {
 	xSpeed: number;
+	probability: number;
+	out?: () => void;
 }
 
 export function enemy(): EnemyComp {
 	return {
 		xSpeed: 1,
+		probability: 40,
 		id: "enemy",
 		require: ["pos"],
 		update(this: GameObj) {

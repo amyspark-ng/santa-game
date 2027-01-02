@@ -10,7 +10,7 @@ export function addBiter() {
 		enemy(),
 		"enemy",
 		{
-			open(this: typeof biter) {
+			out(this: typeof biter) {
 				timerObj.tween(0.25, k.rand(0.95, 1.3), 0.25, (p) => jaw.scale.y = p, k.easings.easeOutElastic);
 			},
 		},

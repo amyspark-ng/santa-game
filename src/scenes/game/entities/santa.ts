@@ -143,6 +143,7 @@ export function addSanta() {
 			k.wait(0.5, () => {
 				santa.paused = false;
 				santa.collisionIgnore = ["*"];
+				santa.anchor = "center";
 				santa.jump(1500);
 				k.tween(santa.angle, -180, 1, (p) => santa.angle = p, k.easings.easeOutQuint);
 				santa.vel.x = -500;

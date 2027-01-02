@@ -5,8 +5,10 @@ import { addHearts } from "./functions/addHearts.ts";
 import { GameObj, TimerComp } from "kaplay";
 import GLOBAL_STATE from "../../globalState.ts";
 import { startTutorial } from "./functions/startTutorial.ts";
+import { startSpawning } from "./functions/startSpawning.ts";
 
 export let timerObj = undefined as unknown as GameObj<TimerComp>;
+export let progressToBoss = 1;
 
 k.scene("game", () => {
 	k.setGravity(1400);
@@ -40,8 +42,8 @@ k.scene("game", () => {
 
 		timerObj.tween(santa.pos.x, k.center().x - 250, 0.35, (p) => santa.pos.x = p, k.easings.easeOutQuint).onEnd(() => {
 			santa.canMove = true;
-
-			if (GLOBAL_STATE.gameSave.firstTime) startTutorial(santa);
+			// if (GLOBAL_STATE.gameSave.firstTime) startTutorial(santa);
+			startSpawning(santa);
 		});
 	});
 });
